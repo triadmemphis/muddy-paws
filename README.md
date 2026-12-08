@@ -1,8 +1,21 @@
 # Muddy Paws
 
-## From the owner
+## The exercise
 
-> No-shows are killing us. A groomer blocks out two hours for a doodle, the dog never comes, and that's money we don't get back. It happens a few times a week. I don't know what the answer is, I just know it's a problem.
+Pick one business problem to build a solution for.
+
+1. **No-shows.** In the owner's words:
+   > No-shows are killing us. A groomer blocks out two hours for a doodle, the dog never comes, and that's money we don't get back. It happens a few times a week. I don't know what the answer is, I just know it's a problem.
+2. **Regulars drift away.** Nobody notices when a dog that came every six weeks stops coming.
+3. **Uneven workload.** One groomer is slammed while another has gaps, and big dogs stack up on one person.
+
+Product has proposed a feature for each one in the [feature briefs](https://claude.ai/artifact/DvLJiKqTzWKX3EXnUeP6fJ).
+
+- Address the problem with the feature Product proposes, or take an entirely new approach.
+- Use this codebase as a starting point and expand it, or solve the same problem with entirely different technology.
+- Use any tools you like.
+- Ask the client questions.
+- Be ready to demo what you built and answer questions about your decisions and execution.
 
 ## Setup
 
@@ -44,10 +57,3 @@ cd web && npm test
 If `bin/setup` installed Ruby and Node for you, put `~/.local/bin/mise exec --` in front of commands like these, for example `~/.local/bin/mise exec -- bin/rails test`.
 
 To reset the data, run `bin/rails db:seed` in `api/`. It wipes the database and reloads the data relative to today's date.
-
-## Ground rules
-
-- Use any tools you like.
-- Change anything you like.
-- Ask the client questions.
-- Be ready to demo what you built and explain your choices.
