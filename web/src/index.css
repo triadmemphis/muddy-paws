@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+}
+
+header {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #ccc;
+}
+
+header a.active {
+  font-weight: bold;
+}
+
+main {
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.3rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+.day-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.day-nav h1 {
+  margin: 0 0 0 1rem;
+}
+
+.columns {
+  display: flex;
+  gap: 1rem;
+}
+
+.columns section {
+  flex: 1;
+}
+
+.appointment {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.appointment.cancelled,
+.appointment.no_show {
+  color: #888;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.25rem 1rem 0.25rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+form select,
+form input {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.error {
+  color: #b00;
+}

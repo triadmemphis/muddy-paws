@@ -1,0 +1,59 @@
+class AppointmentsController < ApplicationController
+  DETAILS = { dog: { include: :client }, groomer: {}, service: {} }
+
+  before_action :set_appointment, only: %i[ show update destroy ]
+
+  # GET /appointments
+  def index
+    @appointments = Appointment.includes(:groomer, :service, dog: :client).order(:start_time)
+    if params[:date].present?
+      @appointments = @appointments.where(start_time: Time.zone.parse(params[:date]).all_day)
+    end
+    if params[:client_id].present?
+      @appointments = @appointments.where(dogs: { client_id: params[:client_id] })
+    end
+
+    render json: @appointments, include: DETAILS
+  end
+
+  # GET /appointments/1
+  def show
+    render json: @appointment, include: DETAILS
+  end
+
+  # POST /appointments
+  def create
+    @appointment = Appointment.new(appointment_params)
+
+    if @appointment.save
+      render json: @appointment, status: :created, location: @appointment
+    else
+      render json: @appointment.errors, status: :unprocessable_content
+    end
+  end
+
+  # PATCH/PUT /appointments/1
+  def update
+    if @appointment.update(appointment_params)
+      render json: @appointment
+    else
+      render json: @appointment.errors, status: :unprocessable_content
+    end
+  end
+
+  # DELETE /appointments/1
+  def destroy
+    @appointment.destroy!
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_appointment
+      @appointment = Appointment.find(params.expect(:id))
+    end
+
+    # Only allow a list of trusted parameters through.
+    def appointment_params
+      params.expect(appointment: [ :dog_id, :groomer_id, :service_id, :start_time, :status ])
+    end
+end

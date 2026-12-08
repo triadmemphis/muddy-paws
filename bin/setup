@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== api: installing gems =="
+(cd api && bundle install)
+
+echo "== api: preparing database =="
+(cd api && bin/rails db:prepare)
+
+echo "== web: installing packages =="
+(cd web && npm install)
+
+echo
+echo "Done. Start the app with bin/dev"

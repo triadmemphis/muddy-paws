@@ -1,0 +1,13 @@
+{
+  "name": "muddy-paws",
+  "image": "mcr.microsoft.com/devcontainers/ruby:3.3",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "bin/setup",
+  "forwardPorts": [5173, 3000],
+  "portsAttributes": {
+    "5173": { "label": "App" },
+    "3000": { "label": "API" }
+  }
+}
