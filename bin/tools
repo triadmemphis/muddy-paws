@@ -1,0 +1,12 @@
+# Sourced by bin/setup and bin/dev. Puts the Ruby and Node from .tool-versions
+# on the PATH, installing them with mise (https://mise.jdx.dev) if needed.
+if ! { ruby -v 2>/dev/null | grep -q "^ruby 3\.3" && node -v 2>/dev/null | grep -q "^v22\."; }; then
+  export PATH="$HOME/.local/bin:$PATH"
+  if ! command -v mise >/dev/null; then
+    echo "== installing mise =="
+    curl -fsSL https://mise.run | sh
+  fi
+  export MISE_RUBY_COMPILE=false
+  mise install
+  eval "$(mise env -s bash)"
+fi

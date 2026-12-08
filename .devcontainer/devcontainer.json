@@ -5,9 +5,10 @@
     "ghcr.io/devcontainers/features/node:1": { "version": "22" }
   },
   "postCreateCommand": "bin/setup",
+  "postAttachCommand": "bin/dev",
   "forwardPorts": [5173, 3000],
   "portsAttributes": {
-    "5173": { "label": "App" },
+    "5173": { "label": "App", "onAutoForward": "openPreview" },
     "3000": { "label": "API" }
   }
 }

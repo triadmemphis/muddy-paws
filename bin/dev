@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source bin/tools
 
 # Stop both servers when this script exits.
 trap 'kill 0' EXIT

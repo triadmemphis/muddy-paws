@@ -6,13 +6,17 @@
 
 ## Setup
 
-You need Ruby 3.3 and Node 22 (see `.tool-versions`), or open the repo in GitHub Codespaces, which runs the setup for you.
+The quickest way needs only a browser. Open the repo in GitHub Codespaces and the app installs and starts by itself.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/triadmemphis/muddy-paws)
+
+To work on your own machine instead, clone the repo and run:
 
 ```
 bin/setup
 ```
 
-This installs dependencies for both apps, then creates and seeds the database.
+This installs dependencies for both apps, then creates and seeds the database. If you don't have Ruby 3.3 and Node 22, it installs them for you with [mise](https://mise.jdx.dev), and nothing else on your machine changes. You need git, curl and a C compiler (Xcode command line tools on a Mac, `build-essential` on Linux). On Windows, use Codespaces or WSL.
 
 ## Run
 
@@ -36,6 +40,8 @@ To run the tests:
 cd api && bin/rails test
 cd web && npm test
 ```
+
+If `bin/setup` installed Ruby and Node for you, put `~/.local/bin/mise exec --` in front of commands like these, for example `~/.local/bin/mise exec -- bin/rails test`.
 
 To reset the data, run `bin/rails db:seed` in `api/`. It wipes the database and reloads the data relative to today's date.
 
