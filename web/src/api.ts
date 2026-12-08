@@ -14,12 +14,21 @@ export type Appointment = {
 
 export const STATUSES = ['booked', 'completed', 'cancelled', 'no_show']
 
+export function statusLabel(status: string): string {
+  return status.replace('_', ' ')
+}
+
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const response = await fetch(`/api${path}`, {
     method,
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   })
+  if (response.status === 422) {
+    // Rails sends validation errors as { field: [messages] }
+    const errors: Record<string, string[]> = await response.json()
+    throw new Error(Object.entries(errors).map(([field, messages]) => `${field.replace('_', ' ')} ${messages.join(', ')}`).join('; '))
+  }
   if (!response.ok) throw new Error(`${method} ${path} failed (${response.status})`)
   return response.json()
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, type Client, type Dog, type Groomer, type Service } from './api.ts'
+import { formatTime, today } from './dates.ts'
 
 export default function BookingForm() {
   const navigate = useNavigate()
@@ -12,6 +13,8 @@ export default function BookingForm() {
   const [dogId, setDogId] = useState('')
   const [groomerId, setGroomerId] = useState('')
   const [serviceId, setServiceId] = useState('')
+  const [date, setDate] = useState('')
+  const [slots, setSlots] = useState<string[]>([])
   const [startTime, setStartTime] = useState('')
   const [error, setError] = useState('')
 
@@ -22,20 +25,35 @@ export default function BookingForm() {
     api<Service[]>('/services').then(setServices)
   }, [])
 
+  useEffect(() => {
+    if (!groomerId || !serviceId || !date) return
+    let current = true
+    api<string[]>(`/groomers/${groomerId}/availability?date=${date}&service_id=${serviceId}`).then((open) => {
+      if (!current) return
+      setSlots(open)
+      setStartTime('')
+    })
+    return () => {
+      current = false
+    }
+  }, [groomerId, serviceId, date])
+
+  const ready = Boolean(groomerId && serviceId && date)
+
   async function submit(event: FormEvent) {
     event.preventDefault()
     try {
       await api('/appointments', 'POST', {
         appointment: { dog_id: dogId, groomer_id: groomerId, service_id: serviceId, start_time: startTime },
       })
-      navigate(`/?date=${startTime.slice(0, 10)}`)
+      navigate(`/?date=${date}`)
     } catch (e) {
       setError(String(e))
     }
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className="card" onSubmit={submit}>
       <h1>Book an appointment</h1>
       <label>
         Client
@@ -84,10 +102,22 @@ export default function BookingForm() {
         </select>
       </label>
       <label>
-        Start
-        <input type="datetime-local" required step={900} value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+        Date
+        <input type="date" required min={today()} value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
-      <button type="submit">Book</button>
+      <label>
+        Time
+        <select required disabled={!ready || slots.length === 0} value={startTime} onChange={(e) => setStartTime(e.target.value)}>
+          <option value="">{ready && slots.length === 0 ? 'No openings' : ''}</option>
+          {ready &&
+            slots.map((slot) => (
+              <option key={slot} value={slot}>
+                {formatTime(slot)}
+              </option>
+            ))}
+        </select>
+      </label>
+      <button type="submit" className="button primary">Book</button>
       {error && <p className="error">{error}</p>}
     </form>
   )

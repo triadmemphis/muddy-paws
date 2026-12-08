@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { api, type Appointment, type Client } from './api.ts'
+import { api, statusLabel, type Appointment, type Client } from './api.ts'
 import { formatDate, formatTime } from './dates.ts'
 
 export default function ClientPage() {
@@ -34,15 +34,18 @@ export default function ClientPage() {
       {client && String(client.id) === id && (
         <>
           <h1>{client.name}</h1>
-          <p>
+          <p className="muted">
             {client.phone} &middot; {client.email}
           </p>
 
           <h2>Dogs</h2>
-          <ul>
+          <ul className="dogs">
             {client.dogs?.map((dog) => (
               <li key={dog.id}>
-                {dog.name}, {dog.breed} ({dog.size})
+                {dog.name}{' '}
+                <span className="muted">
+                  {dog.breed} &middot; {dog.size}
+                </span>
               </li>
             ))}
           </ul>
@@ -67,7 +70,9 @@ export default function ClientPage() {
                   <td>{a.dog.name}</td>
                   <td>{a.service.name}</td>
                   <td>{a.groomer.name}</td>
-                  <td>{a.status}</td>
+                  <td>
+                    <span className={`pill ${a.status}`}>{statusLabel(a.status)}</span>
+                  </td>
                 </tr>
               ))}
             </tbody>

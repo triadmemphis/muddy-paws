@@ -2,7 +2,9 @@ Rails.application.routes.draw do
   scope :api do
     resources :clients
     resources :dogs
-    resources :groomers
+    resources :groomers do
+      get :availability, on: :member
+    end
     resources :services
     resources :appointments
   end
