@@ -10,7 +10,7 @@ export default defineConfig({
     // Lets the app load from a GitHub Codespaces forwarded URL.
     allowedHosts: ['.app.github.dev'],
     proxy: {
-      '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true },
+      '/api': { target: process.env.API_URL ?? 'http://127.0.0.1:3000', changeOrigin: true },
     },
   },
 })

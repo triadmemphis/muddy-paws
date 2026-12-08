@@ -22,6 +22,14 @@ bin/dev
 
 Open http://127.0.0.1:5173. The Rails API in `api/` runs on port 3000 and the React app in `web/` runs on port 5173. The React app reaches the API through `/api`.
 
+Or, with Docker instead of a local Ruby and Node:
+
+```
+docker compose up
+```
+
+It serves the same two ports and seeds the database the first time it starts.
+
 To run the tests:
 
 ```

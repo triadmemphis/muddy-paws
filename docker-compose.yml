@@ -1,0 +1,30 @@
+services:
+  api:
+    image: ruby:3.3
+    working_dir: /app
+    volumes:
+      - ./api:/app
+      - gems:/usr/local/bundle
+    environment:
+      RAILS_DEVELOPMENT_HOSTS: api
+    command: sh -c "bundle install && bin/rails db:prepare && rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0 -p 3000"
+    ports:
+      - "3000:3000"
+
+  web:
+    image: node:22
+    working_dir: /app
+    volumes:
+      - ./web:/app
+      - node_modules:/app/node_modules
+    environment:
+      API_URL: http://api:3000
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  gems:
+  node_modules:
