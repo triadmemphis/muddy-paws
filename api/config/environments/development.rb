@@ -49,4 +49,8 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # GitHub Codespaces forwards requests with the codespace's address in X-Forwarded-Host,
+  # and the Vite proxy passes it on, so allow those hosts as well as localhost.
+  config.hosts << ".app.github.dev"
 end
