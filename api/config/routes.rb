@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     end
     resources :services
     resources :appointments
+    resources :due_backs, only: :index
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
