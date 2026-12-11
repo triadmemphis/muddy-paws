@@ -1,18 +1,20 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api, type Client, type Dog, type Groomer, type Service } from './api.ts'
 import { formatTime, today } from './dates.ts'
 
+// Rebook from the due back list opens /book?dog_id=…&service_id=…&groomer_id=… with those already chosen.
 export default function BookingForm() {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const [clients, setClients] = useState<Client[]>([])
   const [dogs, setDogs] = useState<Dog[]>([])
   const [groomers, setGroomers] = useState<Groomer[]>([])
   const [services, setServices] = useState<Service[]>([])
   const [clientId, setClientId] = useState('')
-  const [dogId, setDogId] = useState('')
-  const [groomerId, setGroomerId] = useState('')
-  const [serviceId, setServiceId] = useState('')
+  const [dogId, setDogId] = useState(params.get('dog_id') ?? '')
+  const [groomerId, setGroomerId] = useState(params.get('groomer_id') ?? '')
+  const [serviceId, setServiceId] = useState(params.get('service_id') ?? '')
   const [date, setDate] = useState('')
   const [slots, setSlots] = useState<string[]>([])
   const [startTime, setStartTime] = useState('')
@@ -20,10 +22,15 @@ export default function BookingForm() {
 
   useEffect(() => {
     api<Client[]>('/clients').then(setClients)
-    api<Dog[]>('/dogs').then(setDogs)
+    api<Dog[]>('/dogs').then((list) => {
+      setDogs(list)
+      // A dog chosen up front brings its client with it.
+      const chosen = list.find((d) => String(d.id) === params.get('dog_id'))
+      if (chosen) setClientId(String(chosen.client_id))
+    })
     api<Groomer[]>('/groomers').then(setGroomers)
     api<Service[]>('/services').then(setServices)
-  }, [])
+  }, [params])
 
   useEffect(() => {
     if (!groomerId || !serviceId || !date) return

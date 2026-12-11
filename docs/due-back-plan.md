@@ -20,6 +20,7 @@ Each phase ends in a working, tested state and gets reviewed before the next one
 | Card per | One card per household. If any of the household's pending dogs passed away, the card is a condolence card |
 | Addresses | Clients get a mailing address, so the reminder shows where to send the card |
 | Extras | Count badge on the "Due back" nav link, and due info per dog on the client page |
+| Rebook | One Rebook per dog, no "Book all"; gaps and overdue shown in rounded weeks (days under a week) |
 | Where the rule lives | In the API, in one Ruby class, so /due, the badge and the client page always agree |
 
 With today's seed data, 15 dogs in 11 households are due back.
@@ -67,10 +68,7 @@ The rule and its tests, with no UI yet.
 
 **Questions for this phase**
 
-3. When a household has several due dogs, is one Rebook per dog enough? Or do you want a "Book all"
-   that books them back to back? That would be a sizeable addition to the booking form. I suggest per dog
-   for now.
-4. Show gaps and overdue in weeks (as in the mockup, rounded) or in days?
+Both settled: one Rebook per dog, and spans in rounded weeks (see Decisions so far).
 
 ## Phase 3: Snooze, dismiss and card reminders
 

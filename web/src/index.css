@@ -329,3 +329,45 @@ form button {
 .error {
   color: #8f2a1a;
 }
+
+/* Due back */
+
+h1 .muted {
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+h1 + p.muted {
+  margin: 0.25rem 0 1.25rem;
+}
+
+.due-back tbody + tbody tr:first-child td {
+  border-top: 2px solid var(--line);
+}
+
+.due-back .household {
+  vertical-align: top;
+}
+
+.due-back .overdue {
+  font-weight: 600;
+  color: #8f2a1a;
+}
+
+.due-back .button {
+  padding: 0.25rem 0.75rem;
+  white-space: nowrap;
+}
+
+nav .badge {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  background: #f8dcd6;
+  color: #8f2a1a;
+}

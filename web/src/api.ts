@@ -12,6 +12,18 @@ export type Appointment = {
   service: Service
 }
 
+// From GET /due_backs: regular dogs that are overdue, grouped by household, most overdue first.
+export type DueDog = {
+  dog: Pick<Dog, 'id' | 'name' | 'breed' | 'size'>
+  usual_gap_days: number
+  last_visit: string // "2026-09-12"
+  overdue_days: number
+  last_service: Pick<Service, 'id' | 'name'>
+  last_groomer: Groomer
+}
+export type DueHousehold = { client: Pick<Client, 'id' | 'name' | 'phone'>; dogs: DueDog[] }
+export type DueBacks = { households: DueHousehold[] }
+
 export const STATUSES = ['booked', 'completed', 'cancelled', 'no_show']
 
 export function statusLabel(status: string): string {
